@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/jackwriter-core",
+    "crates/jackwriter-daemon",
+    "crates/jackwriter-cli",
+    "crates/jackwriter-tui",
+    "crates/jackwriter-plugin-sdk",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"

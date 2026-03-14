@@ -1,0 +1,17 @@
+[     157ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5175/favicon.ico:0
+[  566386ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  568389ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  570393ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  572398ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  574403ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  576407ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  578415ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  580473ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  582505ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  584546ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  586693ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  588922ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  591086ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  594214ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  597723ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23
+[  600862ms] [ERROR] WebSocket connection to 'ws://localhost:5175/ws' failed: Connection closed before receiving a handshake response @ http://localhost:5175/src/api/ws.ts:23

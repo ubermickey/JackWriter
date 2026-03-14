@@ -1,0 +1,16 @@
+[package]
+name = "jackwriter-tui"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "jackwriter-tui"
+path = "src/main.rs"
+
+[dependencies]
+jackwriter-core = { path = "../jackwriter-core" }
+ratatui = "0.29"
+crossterm = "0.28"
+reqwest = { version = "0.12", features = ["json", "blocking"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

@@ -1,0 +1,16 @@
+[package]
+name = "jackwriter-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+automerge = "0.5"
+chrono = { version = "0.4", features = ["serde"] }
+git2 = "0.20"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+thiserror = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[dev-dependencies]
+tempfile = "3"

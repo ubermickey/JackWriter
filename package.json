@@ -1,0 +1,21 @@
+{
+  "name": "jackwriter",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter web dev",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "critic": "node scripts/critic-loop.mjs",
+    "critic:feature": "node scripts/critic-loop.mjs --feature"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2"
+  }
+}

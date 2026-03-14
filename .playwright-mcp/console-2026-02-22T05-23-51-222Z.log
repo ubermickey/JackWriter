@@ -1,0 +1,48 @@
+[  499281ms] ReferenceError: detectAsciiChart is not defined
+    at App (http://localhost:5176/src/App.tsx?t=1771738330460:344:25)
+    at Object.react_stack_bottom_frame (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:18509:20)
+    at renderWithHooks (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:5654:24)
+    at updateFunctionComponent (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:7475:21)
+    at beginWork (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:8525:20)
+    at runWithFiberInDEV (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:997:72)
+    at performUnitOfWork (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:12561:98)
+    at workLoopSync (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:12424:43)
+    at renderRootSync (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:12408:13)
+    at performWorkOnRoot (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:11827:37)
+[  499281ms] [WARNING] %s
+
+%s
+ An error occurred in the <App> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:6965
+[  503135ms] ReferenceError: detectAsciiChart is not defined
+    at App (http://localhost:5176/src/App.tsx?t=1771738334314:344:25)
+    at Object.react_stack_bottom_frame (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:18509:20)
+    at renderWithHooks (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:5654:24)
+    at updateFunctionComponent (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:7475:21)
+    at beginWork (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:8525:20)
+    at runWithFiberInDEV (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:997:72)
+    at performUnitOfWork (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:12561:98)
+    at workLoopSync (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:12424:43)
+    at renderRootSync (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:12408:13)
+    at performWorkOnRoot (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:11827:37)
+[  503135ms] [WARNING] %s
+
+%s
+ An error occurred in the <App> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:6965
+[  514816ms] ReferenceError: asciiModalText is not defined
+    at App (http://localhost:5176/src/App.tsx?t=1771738345983:441:9)
+    at Object.react_stack_bottom_frame (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:18509:20)
+    at renderWithHooks (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:5654:24)
+    at updateFunctionComponent (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:7475:21)
+    at beginWork (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:8525:20)
+    at runWithFiberInDEV (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:997:72)
+    at performUnitOfWork (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:12561:98)
+    at workLoopSync (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:12424:43)
+    at renderRootSync (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:12408:13)
+    at performWorkOnRoot (http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:11827:37)
+[  514816ms] [WARNING] %s
+
+%s
+ An error occurred in the <App> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:5176/node_modules/.vite/deps/react-dom_client.js?v=ac70dc1b:6965

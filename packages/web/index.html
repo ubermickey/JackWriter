@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JackWriter</title>
+    <style>
+      /* ── Reset ── */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body, #root { height: 100%; background-color: #0c0b12; }
+      body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; color: #ddd5c4; }
+
+      /* ── Japanese night palette ── */
+      :root {
+        /* Backgrounds */
+        --jw-color-bg-primary:       #0c0b12;
+        --jw-color-bg-secondary:     #13111d;
+        --jw-color-bg-elevated:      #1a1825;
+
+        /* Foregrounds */
+        --jw-color-fg-primary:       #ddd5c4;
+        --jw-color-fg-secondary:     #5a5470;
+
+        /* Accents */
+        --jw-color-accent-primary:   #c87b8a;
+        --jw-color-accent-secondary: #9bafd4;
+
+        /* Borders */
+        --jw-color-border-default:   #1d1b28;
+        --jw-color-border-subtle:    #252235;
+
+        /* Semantic */
+        --jw-color-success:          #89d185;
+        --jw-color-warning:          #cca700;
+        --jw-color-error:            #f14c4c;
+
+        /* Typography */
+        --jw-font-editor: 'iA Writer Quattro', 'Spectral', Georgia, 'Times New Roman', serif;
+        --jw-font-mono:   'JetBrains Mono', 'Fira Mono', 'Cascadia Code', monospace;
+        --jw-font-ui:     system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --jw-font-size-base: 15px;
+        --jw-font-size-sm:   11px;
+
+        /* Editor layout — the "paper" */
+        --jw-editor-max-width:  680px;   /* content column width           */
+        --jw-editor-line-height: 1.85;   /* generous prose line height      */
+        --jw-editor-v-padding:   56px;   /* top/bottom breathing room       */
+        --jw-editor-h-padding:   48px;   /* left/right line padding         */
+
+        /* Shell */
+        --jw-layout-statusBarHeight: 24px;
+        --jw-spacing-sm:   8px;
+        --jw-spacing-md:   16px;
+      }
+
+      /* ── Animations ── */
+      @keyframes jw-float {
+        0%, 100% { transform: translateY(0px); }
+        50%       { transform: translateY(-5px); }
+      }
+      @keyframes jw-bob {
+        0%, 100% { transform: translateY(0px) rotate(-1deg); }
+        50%       { transform: translateY(-4px) rotate(1deg); }
+      }
+      /* Format toolbar + slash menu entrance */
+      @keyframes jw-fbar-in {
+        from { opacity: 0; transform: translateY(5px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      /* Feature pill entrance */
+      @keyframes jw-pill-in {
+        from { opacity: 0; transform: translateX(-50%) translateY(6px); }
+        to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+      }
+
+      /* ── Scrollbar ── */
+      ::-webkit-scrollbar          { width: 4px; height: 4px; }
+      ::-webkit-scrollbar-track    { background: transparent; }
+      ::-webkit-scrollbar-thumb    { background: #2a2638; border-radius: 2px; }
+      ::-webkit-scrollbar-thumb:hover { background: #3d3858; }
+
+      /* ── Markdown preview ──────────────────────────────────────────────────── */
+      /* Rendered by MarkdownPreview.tsx using the .markdown-preview class */
+      .markdown-preview {
+        font-family: var(--jw-font-editor);
+        font-size:   var(--jw-font-size-base);
+        line-height: var(--jw-editor-line-height);
+        color:       var(--jw-color-fg-primary);
+        padding:     var(--jw-editor-v-padding) var(--jw-editor-h-padding);
+        max-width:   var(--jw-editor-max-width);
+        margin:      0 auto;
+      }
+      .markdown-preview h1 { font-size: 1.8em;  margin: 0.7em 0 0.3em; color: #e8e0d0; font-weight: 600; letter-spacing: -0.02em; }
+      .markdown-preview h2 { font-size: 1.3em;  margin: 0.6em 0 0.25em; color: #ccbfd8; font-weight: 500; }
+      .markdown-preview h3 { font-size: 1.1em;  margin: 0.5em 0; color: #a89ec0; font-weight: 500; }
+      .markdown-preview h4 { font-size: 1em;    margin: 0.5em 0; color: #8a829c; font-weight: 500; }
+      .markdown-preview p  { margin: 0.6em 0; }
+
+      .markdown-preview code {
+        background:    var(--jw-color-bg-elevated);
+        padding:       2px 6px;
+        border-radius: 4px;
+        font-size:     0.88em;
+        color:         var(--jw-color-accent-primary);
+      }
+      .markdown-preview pre {
+        background:    var(--jw-color-bg-elevated);
+        padding:       16px 18px;
+        border-radius: 8px;
+        overflow-x:    auto;
+        margin:        0.7em 0;
+        border:        1px solid var(--jw-color-border-default);
+      }
+      .markdown-preview pre code {
+        background: none;
+        padding:    0;
+        color:      var(--jw-color-fg-primary);
+        font-size:  1em;
+      }
+      .markdown-preview a {
+        color:           var(--jw-color-accent-secondary);
+        text-decoration: none;
+        border-bottom:   1px solid rgba(155,175,212,0.3);
+        transition:      border-color 0.15s;
+      }
+      .markdown-preview a:hover { border-color: var(--jw-color-accent-secondary); }
+      .markdown-preview blockquote {
+        border-left:  2px solid var(--jw-color-accent-primary);
+        padding-left: 16px;
+        color:        var(--jw-color-fg-secondary);
+        margin:       0.6em 0;
+        font-style:   italic;
+      }
+      .markdown-preview ul, .markdown-preview ol { padding-left: 24px; margin: 0.5em 0; }
+      .markdown-preview li { margin: 0.2em 0; }
+      .markdown-preview li input[type="checkbox"] { margin-right: 6px; accent-color: var(--jw-color-accent-primary); }
+      .markdown-preview hr {
+        border:     none;
+        border-top: 1px solid var(--jw-color-border-default);
+        margin:     1.4em 0;
+      }
+      /* Tables */
+      .markdown-preview table {
+        width:           100%;
+        border-collapse: collapse;
+        margin:          0.8em 0;
+        font-size:       0.93em;
+      }
+      .markdown-preview th, .markdown-preview td {
+        padding:    7px 14px;
+        border:     1px solid var(--jw-color-border-subtle);
+        text-align: left;
+      }
+      .markdown-preview th {
+        background:  var(--jw-color-bg-elevated);
+        color:       var(--jw-color-fg-primary);
+        font-weight: 500;
+      }
+      .markdown-preview tr:nth-child(even) td {
+        background: rgba(255,255,255,0.015);
+      }
+
+      /* Strong / em in preview */
+      .markdown-preview strong { color: #f0e8d8; font-weight: 700; }
+      .markdown-preview em     { color: #d4c8b8; font-style: italic; }
+
+      /* ── CodeMirror baseline reset (prevents flash of unstyled content) ── */
+      .cm-editor { background: var(--jw-color-bg-primary); }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
